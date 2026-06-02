@@ -19,7 +19,11 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
 
   if (result?.error?.status === 401) {
     // Try to refresh
-    const refreshResult = await baseQuery('/auth/refresh', api, extraOptions);
+    const refreshResult = await baseQuery(
+      { url: '/auth/refresh', method: 'POST' },
+      api,
+      extraOptions
+    );
     if (refreshResult?.data) {
       const user = api.getState().auth.user;
       api.dispatch(setCredentials({ user, accessToken: refreshResult.data.accessToken }));

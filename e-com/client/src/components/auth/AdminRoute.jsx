@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 import { selectIsAuthenticated, selectCurrentUser } from '../../store/slices/authSlice';
 
 const AdminRoute = () => {
-  debugger
   const isAuth = useSelector(selectIsAuthenticated);
   const user = useSelector(selectCurrentUser);
   if (!isAuth) return <Navigate to="/login" replace />;
